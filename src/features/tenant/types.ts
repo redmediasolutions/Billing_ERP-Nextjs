@@ -27,5 +27,10 @@ export interface Tenant {
   subscription_status?: string | null;
   subscription_seats?: number | string | null;
   subscription_auto_renew?: boolean | number | string | null;
+
+  // Anwy Med clinic (migration/anwymed/001_dr_schema.sql).
+  // 1 = clinic modules on. Absent on older backends.
+  clinic_enabled?: boolean | number | null;
+  dr_name?: string | null;
   created_at: string;
 }

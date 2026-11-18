@@ -6,12 +6,16 @@ import {
   CalendarDays,
   ClipboardList,
   FileText,
+  HeartPulse,
   IndianRupee,
   LayoutDashboard,
   Package,
   PhoneCall,
+  Pill,
   ReceiptText,
   ShieldCheck,
+  ShoppingCart,
+  Stethoscope,
   Store,
   Truck,
   UserCog,
@@ -30,6 +34,7 @@ export type NavModule = {
 
 export const NAV_MODULE_GROUPS = [
   "Home",
+  "Clinic",
   "Sales",
   "Catalog",
   "Operations",
@@ -57,6 +62,22 @@ export const BASE_NAV_MODULES: NavModule[] = [
   { label: "Reports", short: "Reports", href: "/dashboard/pos/reports", icon: FileText, group: "Operations" },
 ];
 
+// Anwy Med clinic (sir's doctor-crm middleware, separate dr_ tables).
+// Shown only to tenants with tenants.clinic_enabled = 1 (see navModulesFor).
+export const CLINIC_NAV_MODULES: NavModule[] = [
+  { label: "Clinic", short: "Clinic", href: "/dashboard/clinic", icon: HeartPulse, group: "Clinic" },
+  { label: "Patients", short: "Patients", href: "/dashboard/clinic/patients", icon: Users, group: "Clinic" },
+  { label: "Appointments", short: "Appts", href: "/dashboard/clinic/appointments", icon: CalendarDays, group: "Clinic" },
+  { label: "Consultations", short: "Consults", href: "/dashboard/clinic/consultations", icon: Stethoscope, group: "Clinic" },
+  { label: "Clinic Billing", short: "Bills", href: "/dashboard/clinic/billing", icon: ReceiptText, group: "Clinic" },
+  { label: "Medicines", short: "Medicines", href: "/dashboard/clinic/medicines", icon: Pill, group: "Clinic" },
+  { label: "Clinic Services", short: "Services", href: "/dashboard/clinic/services", icon: ClipboardList, group: "Clinic" },
+  { label: "Clinic Enquiries", short: "Leads", href: "/dashboard/clinic/enquiries", icon: PhoneCall, group: "Clinic" },
+  { label: "Purchases", short: "Purchases", href: "/dashboard/clinic/purchases", icon: ShoppingCart, group: "Clinic" },
+  { label: "Suppliers", short: "Suppliers", href: "/dashboard/clinic/suppliers", icon: Truck, group: "Clinic" },
+  { label: "Clinic Expenses", short: "Expenses", href: "/dashboard/clinic/expenses", icon: IndianRupee, group: "Clinic" },
+];
+
 export const PLATFORM_NAV_MODULE: NavModule = {
   label: "Tenant licences",
   short: "Licences",
@@ -74,10 +95,14 @@ export const DEFAULT_FAVORITE_HREFS = [
 
 export const FAVORITE_SLOT_COUNT = 4;
 
-export function navModulesFor(isPlatformAdmin: boolean): NavModule[] {
-  return isPlatformAdmin
-    ? [...BASE_NAV_MODULES, PLATFORM_NAV_MODULE]
+export function navModulesFor(
+  isPlatformAdmin: boolean,
+  isClinic = false
+): NavModule[] {
+  const modules = isClinic
+    ? [...BASE_NAV_MODULES, ...CLINIC_NAV_MODULES]
     : BASE_NAV_MODULES;
+  return isPlatformAdmin ? [...modules, PLATFORM_NAV_MODULE] : modules;
 }
 
 export function capFavorites(

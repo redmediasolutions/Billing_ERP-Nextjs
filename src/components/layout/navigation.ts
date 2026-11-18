@@ -118,6 +118,25 @@ export const moduleMenus = {
     { label: "Software licence", href: "/dashboard/subscription" },
   ],
 
+  // ---- Anwy Med clinic (separate dr_ modules)
+  clinic: [
+    { label: "Overview", href: "/dashboard/clinic" },
+    { label: "Patients", href: "/dashboard/clinic/patients" },
+    { label: "Appointments", href: "/dashboard/clinic/appointments" },
+    { label: "Consultations", href: "/dashboard/clinic/consultations" },
+    { label: "Billing", href: "/dashboard/clinic/billing" },
+    { label: "Medicines", href: "/dashboard/clinic/medicines" },
+    { label: "Settings", href: "/dashboard/clinic/settings" },
+  ],
+
+  clinicStock: [
+    { label: "Medicines", href: "/dashboard/clinic/medicines" },
+    { label: "Purchases", href: "/dashboard/clinic/purchases" },
+    { label: "Suppliers", href: "/dashboard/clinic/suppliers" },
+    { label: "Services", href: "/dashboard/clinic/services" },
+    { label: "Expenses", href: "/dashboard/clinic/expenses" },
+  ],
+
   platform: [
     { label: "Tenant licences", href: "/dashboard/platform/licenses" },
   ],
@@ -158,6 +177,14 @@ export function getCurrentModule(pathname: string): keyof typeof moduleMenus {
   if (pathname.startsWith("/dashboard/employees")) return "employees";
   if (pathname.startsWith("/dashboard/payroll")) return "payroll";
   if (pathname.startsWith("/dashboard/subscription")) return "subscription";
+  if (
+    ["medicines", "purchases", "suppliers", "services", "expenses"].some((m) =>
+      pathname.startsWith(`/dashboard/clinic/${m}`)
+    )
+  ) {
+    return "clinicStock";
+  }
+  if (pathname.startsWith("/dashboard/clinic")) return "clinic";
   if (pathname.startsWith("/dashboard/platform")) return "platform";
 
   return "dashboard";

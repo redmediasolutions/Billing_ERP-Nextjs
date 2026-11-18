@@ -18,6 +18,8 @@ const MODULE_SEARCH_PATHS: Record<string, string> = {
   reports: "/dashboard/pos/invoices",
   subscription: "/dashboard/subscription",
   platform: "/dashboard/platform/licenses",
+  clinic: "/dashboard/clinic/patients",
+  clinicStock: "/dashboard/clinic/medicines",
 };
 
 export function getModuleSearchPath(pathname: string) {
