@@ -96,6 +96,14 @@
 }
 
 @layer base {
+  /* shadcn default: a plain `border` uses the theme border colour.
+     Without this Tailwind v4 falls back to currentColor (black). */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
   main {
     text-align: left;
   }
@@ -109,4 +117,36 @@
   [data-slot="table"]:has(th + th + th) {
     min-width: 40rem;
   }
+}
+/* -----------------------------------------------------------------
+   Native <select>: same height, corners, padding and arrow as the
+   shadcn <Input>, in every form. Kept outside @layer on purpose so it
+   wins over the mixed h-9 / rounded-md classes on older selects.
+   16px text on phones stops iOS zooming in when a select is tapped.
+   ----------------------------------------------------------------- */
+select:not([multiple]):not([size]):not(.field-select) {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 2rem;
+  border-radius: var(--radius-lg, 0.5rem);
+  padding-left: 0.625rem;
+  padding-right: 2rem;
+  font-size: 16px;
+  line-height: 1.25rem;
+  cursor: pointer;
+  box-shadow: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  select:not([multiple]):not([size]):not(.field-select) {
+    font-size: 0.875rem;
+  }
+}
+
+select:not([multiple]):not([size]):not(.field-select):disabled {
+  cursor: not-allowed;
 }

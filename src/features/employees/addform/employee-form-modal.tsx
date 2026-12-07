@@ -1,17 +1,25 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { Loader2, X } from "lucide-react";
+import {
+    BriefcaseBusiness,
+    Loader2,
+    Mail,
+    UserRound,
+    type LucideIcon,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
     Dialog,
     DialogContent,
+    DialogDescription,
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { nativeSelectClass } from "@/lib/form-styles";
 
 import type { Employee, EmployeeInput } from "../types";
 
@@ -114,129 +122,142 @@ export function EmployeeFormModal({
 
     return (
         <Dialog open onOpenChange={(open) => !open && onClose()}>
-            <DialogContent className="form-dialog">
-                <DialogHeader className="employee-form__dialog-header">
-                    <DialogTitle>
+            <DialogContent className="gap-0 p-0 sm:max-w-2xl">
+                <DialogHeader className="border-b border-border px-5 pt-5 pb-4 pr-12">
+                    <DialogTitle className="text-lg">
                         {employee ? "Edit Employee" : "Add New Employee"}
                     </DialogTitle>
-
-                    <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        onClick={onClose}
-                    >
-                        <X className="h-5 w-5" />
-                    </Button>
+                    <DialogDescription>
+                        Staff details used for payroll, bookings and assignments.
+                    </DialogDescription>
                 </DialogHeader>
 
-                <form onSubmit={handleSubmit} className="employee-form">
-                    <div className="employee-form__grid">
-                        <Field label="Full Name *">
-                            <Input
-                                value={form.full_name}
-                                onChange={(event) =>
-                                    setValue("full_name", event.target.value)
-                                }
-                                placeholder="e.g. Rahul Sharma"
-                            />
-                        </Field>
+                <form onSubmit={handleSubmit} className="flex min-h-0 flex-col">
+                    <div className="space-y-6 px-5 py-5">
+                        <Section icon={UserRound} title="Basic details">
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                <Field label="Full Name *">
+                                    <Input
+                                        autoFocus
+                                        value={form.full_name}
+                                        onChange={(event) =>
+                                            setValue("full_name", event.target.value)
+                                        }
+                                        placeholder="e.g. Rahul Sharma"
+                                    />
+                                </Field>
 
-                        <Field label="Employee ID *">
-                            <Input
-                                value={form.empId}
-                                onChange={(event) =>
-                                    setValue("empId", event.target.value)
-                                }
-                                placeholder="e.g. EMP-001"
-                            />
-                        </Field>
+                                <Field label="Employee ID *">
+                                    <Input
+                                        value={form.empId}
+                                        onChange={(event) =>
+                                            setValue("empId", event.target.value)
+                                        }
+                                        placeholder="e.g. EMP-001"
+                                    />
+                                </Field>
 
-                        <Field label="Email Address">
-                            <Input
-                                type="email"
-                                value={form.email}
-                                onChange={(event) =>
-                                    setValue("email", event.target.value)
-                                }
-                                placeholder="employee@company.com"
-                            />
-                        </Field>
+                                <Field label="Gender">
+                                    <select
+                                        value={form.gender}
+                                        onChange={(event) =>
+                                            setValue("gender", event.target.value)
+                                        }
+                                        className={nativeSelectClass}
+                                    >
+                                        <option value="">Select gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </Field>
 
-                        <Field label="Phone Number">
-                            <Input
-                                value={form.phone}
-                                onChange={(event) =>
-                                    setValue("phone", event.target.value)
-                                }
-                                placeholder="e.g. 9876543210"
-                            />
-                        </Field>
+                                <Field label="Nationality">
+                                    <Input
+                                        value={form.nationality}
+                                        onChange={(event) =>
+                                            setValue("nationality", event.target.value)
+                                        }
+                                        placeholder="e.g. Indian"
+                                    />
+                                </Field>
+                            </div>
+                        </Section>
 
-                        <Field label="Gender">
-                            <select
-                                value={form.gender}
-                                onChange={(event) =>
-                                    setValue("gender", event.target.value)
-                                }
-                                className="employee-form__select"
-                            >
-                                <option value="">Select gender</option>
-                                <option value="Male">Male</option>
-                                <option value="Female">Female</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </Field>
+                        <Section icon={Mail} title="Contact">
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                <Field label="Email Address">
+                                    <Input
+                                        type="email"
+                                        value={form.email}
+                                        onChange={(event) =>
+                                            setValue("email", event.target.value)
+                                        }
+                                        placeholder="employee@company.com"
+                                    />
+                                </Field>
 
-                        <Field label="Nationality">
-                            <Input
-                                value={form.nationality}
-                                onChange={(event) =>
-                                    setValue("nationality", event.target.value)
-                                }
-                                placeholder="e.g. Indian"
-                            />
-                        </Field>
+                                <Field label="Phone Number">
+                                    <Input
+                                        type="tel"
+                                        inputMode="tel"
+                                        value={form.phone}
+                                        onChange={(event) =>
+                                            setValue("phone", event.target.value)
+                                        }
+                                        placeholder="e.g. 9876543210"
+                                    />
+                                </Field>
+                            </div>
+                        </Section>
 
-                        <Field label="Onboarding Date">
-                            <Input
-                                type="date"
-                                value={form.onboarding_date}
-                                onChange={(event) =>
-                                    setValue(
-                                        "onboarding_date",
-                                        event.target.value
-                                    )
-                                }
-                            />
-                        </Field>
+                        <Section icon={BriefcaseBusiness} title="Job">
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                <Field label="Department *">
+                                    <select
+                                        value={form.department || ""}
+                                        onChange={(event) =>
+                                            setValue("department", Number(event.target.value))
+                                        }
+                                        className={nativeSelectClass}
+                                    >
+                                        <option value="">
+                                            {loadingDepartments
+                                                ? "Loading departments..."
+                                                : "Select a department"}
+                                        </option>
 
-                        <Field label="Department *">
-                            <select
-                                value={form.department || ""}
-                                onChange={(event) =>
-                                    setValue("department", Number(event.target.value))
-                                }
-                                className="employee-form__select"
-                            >
-                                <option value="">
-                                    {loadingDepartments
-                                        ? "Loading departments..."
-                                        : "Select a department"}
-                                </option>
+                                        {departments.map((department) => (
+                                            <option key={department.id} value={department.id}>
+                                                {department.department}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </Field>
 
-                                {departments.map((department) => (
-                                    <option key={department.id} value={department.id}>
-                                        {department.department}
-                                    </option>
-                                ))}
-                            </select>
-                        </Field>
+                                <Field label="Onboarding Date">
+                                    <Input
+                                        type="date"
+                                        value={form.onboarding_date}
+                                        onChange={(event) =>
+                                            setValue(
+                                                "onboarding_date",
+                                                event.target.value
+                                            )
+                                        }
+                                    />
+                                </Field>
+                            </div>
+                        </Section>
+
+                        {error && (
+                            <p className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm font-medium text-destructive">
+                                {error}
+                            </p>
+                        )}
                     </div>
 
-                    {error && <p className="form-error">{error}</p>}
-
-                    <div className="form-actions">
+                    <div className="sticky bottom-0 flex flex-col-reverse gap-2 border-t border-border bg-popover px-5 py-3 sm:flex-row sm:justify-end">
                         <Button
                             type="button"
                             variant="outline"
@@ -259,6 +280,26 @@ export function EmployeeFormModal({
     );
 }
 
+function Section({
+    icon: Icon,
+    title,
+    children,
+}: {
+    icon: LucideIcon;
+    title: string;
+    children: React.ReactNode;
+}) {
+    return (
+        <section className="space-y-3">
+            <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <Icon className="h-3.5 w-3.5" />
+                {title}
+            </h3>
+            {children}
+        </section>
+    );
+}
+
 function Field({
     label,
     children,
@@ -267,8 +308,8 @@ function Field({
     children: React.ReactNode;
 }) {
     return (
-        <div className="form-field">
-            <Label className="form-field__label">{label}</Label>
+        <div className="min-w-0 space-y-1.5">
+            <Label className="text-sm font-medium">{label}</Label>
             {children}
         </div>
     );

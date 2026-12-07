@@ -191,7 +191,7 @@ export function RecordPaymentSheet({
                         value={method}
                         onValueChange={(value) => setMethod(value as PaymentMethod)}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger className="w-full">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>

@@ -1,8 +1,7 @@
 "use client";
 
-import { Loader2, X } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -33,26 +32,22 @@ export function EmployeePayrollDetails({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="form-dialog">
+      <DialogContent className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>{employeeName}</DialogTitle>
-
-          <Button variant="ghost" size="icon" onClick={onClose}>
-            <X className="h-5 w-5" />
-          </Button>
-        </DialogHeader>
+</DialogHeader>
 
         {isLoading ? (
-          <div className="payroll-details__loading">
+          <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
             <Loader2 className="h-6 w-6 animate-spin" />
           </div>
         ) : error || !data ? (
-          <p className="payroll-details__error">
+          <p className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm font-medium text-destructive">
             Unable to load employee payroll details.
           </p>
         ) : (
-          <div className="payroll-details">
-            <div className="payroll-details__summary">
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <Summary
                 label="Total Loans"
                 value={money(data.summary.totalLoans)}
@@ -98,12 +93,12 @@ function Summary({
   highlight?: boolean;
 }) {
   return (
-    <div className="payroll-details__summary-card">
-      <p className="payroll-details__summary-label">{label}</p>
+    <div className="rounded-lg border border-border bg-muted/40 p-3">
+      <p className="text-xs text-muted-foreground">{label}</p>
 
       <p
-        className={`payroll-details__summary-value${
-          highlight ? " payroll-kpi__value--highlight" : ""
+        className={`mt-0.5 text-lg font-semibold tabular-nums ${
+          highlight ? "text-primary" : "text-foreground"
         }`}
       >
         {value}
@@ -130,12 +125,12 @@ function TransactionTable({
   titleKey: "reason" | "source";
 }) {
   return (
-    <div className="payroll-details__table-block">
-      <div className="payroll-details__table-head">
-        <h3 className="payroll-details__table-title">{title}</h3>
+    <div className="space-y-2">
+      <div className="flex items-center justify-between">
+        <h3 className="text-sm font-semibold">{title}</h3>
       </div>
 
-      <table className="payroll-details__table">
+      <table className="w-full text-sm [&_td]:border-t [&_td]:border-border [&_td]:px-3 [&_td]:py-2 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:text-xs [&_th]:font-medium [&_th]:uppercase [&_th]:tracking-wider [&_th]:text-muted-foreground">
         <thead>
           <tr>
             <th>Date</th>
@@ -147,13 +142,13 @@ function TransactionTable({
         <tbody>
           {rows.length === 0 ? (
             <tr>
-              <td colSpan={3} className="payroll-details__summary-label" style={{ textAlign: "center", padding: 24 }}>
+              <td colSpan={3} className="text-xs text-muted-foreground" style={{ textAlign: "center", padding: 24 }}>
                 No records found.
               </td>
             </tr>
           ) : (
             rows.map((row) => (
-              <tr key={row.id} className="payroll-details__row">
+              <tr key={row.id} className="hover:bg-muted/40">
                 <td>
                   {row.date
                     ? new Date(row.date).toLocaleDateString("en-IN")
@@ -162,7 +157,7 @@ function TransactionTable({
 
                 <td>{row[titleKey] || "—"}</td>
 
-                <td className="payroll-details__amount">
+                <td className="text-right font-medium tabular-nums">
                   {money(Number(row.amount || 0))}
                 </td>
               </tr>

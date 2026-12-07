@@ -136,7 +136,7 @@ export function CustomerFormSheet({
                   <SelectContent><SelectItem value="none">None</SelectItem><SelectItem value="Mr.">Mr.</SelectItem><SelectItem value="Mrs.">Mrs.</SelectItem><SelectItem value="Ms.">Ms.</SelectItem><SelectItem value="Dr.">Dr.</SelectItem><SelectItem value="Mx.">Mx.</SelectItem></SelectContent>
                 </Select>
               </div>
-              <div className="space-y-1.5">
+              <div className="space-y-1.5 sm:col-span-2">
                 <Label htmlFor="customer_name">Customer Name *</Label>
                 <Input
                   id="customer_name"

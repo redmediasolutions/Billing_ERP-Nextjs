@@ -143,11 +143,11 @@ export function CustomerPickerField({
   }
 
   return (
-    <div className="space-y-1.5">
+    <div className="@container space-y-1.5">
       <Label>{label}</Label>
 
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <div className="relative w-full">
+      <div className="flex flex-col gap-2 @sm:flex-row">
+        <div className="relative w-full min-w-0">
           {selectedCustomer ? (
             <div className="flex h-9 items-center justify-between rounded-md border border-input px-3 text-sm">
               <span className="truncate">

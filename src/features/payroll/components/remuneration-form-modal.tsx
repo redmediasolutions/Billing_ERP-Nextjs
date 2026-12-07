@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Loader2, WalletCards, X } from "lucide-react";
+import { Loader2, WalletCards } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -117,42 +117,33 @@ export function RemunerationFormModal({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="form-dialog">
+      <DialogContent className="sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle>
-            <WalletCards className="h-6 w-6" />
+          <DialogTitle className="flex items-center gap-2 pr-8">
+            <WalletCards className="h-5 w-5 text-muted-foreground" />
             Set Monthly Salary
           </DialogTitle>
+</DialogHeader>
 
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={onClose}
-          >
-            <X className="h-5 w-5" />
-          </Button>
-        </DialogHeader>
-
-        <div className="remuneration-form__employee">
-          <p className="remuneration-form__employee-name">{employee.full_name}</p>
-          <p className="remuneration-form__employee-id">
+        <div className="flex flex-col gap-0.5 rounded-lg border border-border bg-muted/40 px-3 py-2.5">
+          <p className="font-semibold text-foreground">{employee.full_name}</p>
+          <p className="text-xs text-muted-foreground">
             Employee ID: {employee.empId || "Not assigned"}
           </p>
         </div>
 
         {isLoading ? (
-          <div className="remuneration-form__loading">
+          <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
             <Loader2 className="h-6 w-6 animate-spin" />
           </div>
         ) : (
-          <div className="remuneration-form">
+          <div className="space-y-5">
             <section>
-              <h3 className="remuneration-form__section-title">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Earnings
               </h3>
 
-              <div className="remuneration-form__grid">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <SalaryInput
                   label="Basic Pay *"
                   value={form.basic_pay}
@@ -177,11 +168,11 @@ export function RemunerationFormModal({
             </section>
 
             <section>
-              <h3 className="remuneration-form__section-title">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Monthly Deductions
               </h3>
 
-              <div className="remuneration-form__grid">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <SalaryInput
                   label="PF Deduction"
                   value={form.pf_deduction}
@@ -214,7 +205,7 @@ export function RemunerationFormModal({
               </div>
             </section>
 
-            <div className="remuneration-form__totals">
+            <div className="grid grid-cols-1 gap-3 rounded-lg border border-border bg-muted/40 p-3 sm:grid-cols-3">
               <Total label="Gross Salary" value={money(totals.gross)} />
               <Total
                 label="Total Deductions"
@@ -227,9 +218,9 @@ export function RemunerationFormModal({
               />
             </div>
 
-            {error ? <p className="form-error">{error}</p> : null}
+            {error ? <p className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm font-medium text-destructive">{error}</p> : null}
 
-            <div className="form-actions">
+            <div className="sticky -bottom-4 z-10 -mx-4 -mb-4 flex flex-col-reverse gap-2 border-t border-border bg-popover px-4 py-3 sm:flex-row sm:justify-end">
               <Button
                 type="button"
                 variant="outline"
@@ -267,8 +258,8 @@ function SalaryInput({
   onChange: (value: string) => void;
 }) {
   return (
-    <div className="form-field">
-      <Label className="form-field__label">{label} (₹)</Label>
+    <div className="min-w-0 space-y-1.5">
+      <Label className="text-sm font-medium">{label} (₹)</Label>
 
       <Input
         type="number"
@@ -292,10 +283,10 @@ function Total({
 }) {
   return (
     <div>
-      <p className="remuneration-form__total-label">{label}</p>
+      <p className="text-xs text-muted-foreground">{label}</p>
       <p
-        className={`remuneration-form__total-value${
-          highlight ? " remuneration-form__total-value--highlight" : ""
+        className={`mt-0.5 font-semibold tabular-nums ${
+          highlight ? "text-base text-primary" : "text-sm text-foreground"
         }`}
       >
         {value}

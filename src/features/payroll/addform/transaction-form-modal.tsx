@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { Loader2, X } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { nativeSelectClass } from "@/lib/form-styles";
 import { Textarea } from "@/components/ui/textarea";
 
 import type { Employee } from "@/features/employees/types";
@@ -97,29 +98,20 @@ export function TransactionFormModal({
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent>
+      <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>
             {isLoan ? "Add Employee Loan" : "Add Deduction"}
           </DialogTitle>
+</DialogHeader>
 
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={onClose}
-          >
-            <X className="h-5 w-5" />
-          </Button>
-        </DialogHeader>
-
-        <form onSubmit={handleSubmit} className="transaction-form">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <Field label="Employee *">
             <select
               value={employeeId}
               onChange={(event) => setEmployeeId(event.target.value)}
               disabled={employees.length === 0 || saving}
-              className="transaction-form__select"
+              className={nativeSelectClass}
             >
               <option value="">
                 {employees.length === 0
@@ -136,13 +128,13 @@ export function TransactionFormModal({
             </select>
 
             {employees.length === 0 ? (
-              <p className="transaction-form__hint">
+              <p className="text-xs text-muted-foreground">
                 Add an employee before creating a loan or deduction.
               </p>
             ) : null}
           </Field>
 
-          <div className="transaction-form__grid">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Amount (₹) *">
               <Input
                 type="number"
@@ -188,9 +180,9 @@ export function TransactionFormModal({
             </Field>
           ) : null}
 
-          {error ? <p className="form-error">{error}</p> : null}
+          {error ? <p className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm font-medium text-destructive">{error}</p> : null}
 
-          <div className="form-actions">
+          <div className="sticky -bottom-4 z-10 -mx-4 -mb-4 flex flex-col-reverse gap-2 border-t border-border bg-popover px-4 py-3 sm:flex-row sm:justify-end">
             <Button
               type="button"
               variant="outline"
@@ -225,8 +217,8 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="form-field">
-      <Label className="form-field__label">{label}</Label>
+    <div className="min-w-0 space-y-1.5">
+      <Label className="text-sm font-medium">{label}</Label>
       {children}
     </div>
   );

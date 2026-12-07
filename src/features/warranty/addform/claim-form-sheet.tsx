@@ -251,7 +251,7 @@ export function ClaimFormSheet({
                   setValue("issue_type", value as ClaimIssueType)
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -271,7 +271,7 @@ export function ClaimFormSheet({
                   setValue("priority", value as ClaimPriority)
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -308,7 +308,7 @@ export function ClaimFormSheet({
                 )
               }
             >
-              <SelectTrigger>
+              <SelectTrigger className="w-full">
                 <SelectValue placeholder="Unassigned" />
               </SelectTrigger>
               <SelectContent>
@@ -358,7 +358,7 @@ export function ClaimFormSheet({
                     });
                   }}
                 >
-                  <SelectTrigger className="sm:col-span-5">
+                  <SelectTrigger className="w-full sm:col-span-5">
                     <SelectValue placeholder="Item" />
                   </SelectTrigger>
                   <SelectContent>
@@ -434,7 +434,7 @@ export function ClaimFormSheet({
                 }));
               }}
             >
-              <SelectTrigger>
+              <SelectTrigger className="w-full">
                 <SelectValue placeholder="Available stock" />
               </SelectTrigger>
               <SelectContent>

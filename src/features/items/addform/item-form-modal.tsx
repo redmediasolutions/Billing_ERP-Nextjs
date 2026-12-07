@@ -315,7 +315,7 @@ export function ItemFormModal({
             <p className="text-sm font-medium text-destructive">{error}</p>
           )}
 
-          <DialogFooter className="gap-2 sm:justify-end">
+          <DialogFooter className="sticky -bottom-4 z-10 gap-2 bg-popover sm:justify-end">
             <Button type="button" variant="outline" onClick={onClose}>
               Cancel
             </Button>

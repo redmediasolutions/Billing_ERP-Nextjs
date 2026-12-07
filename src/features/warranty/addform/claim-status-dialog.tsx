@@ -97,7 +97,7 @@ export function ClaimStatusDialog({
               value={status}
               onValueChange={(value) => setStatus(value as ClaimStatus)}
             >
-              <SelectTrigger>
+              <SelectTrigger className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -118,7 +118,7 @@ export function ClaimStatusDialog({
                 setResolution(value as ClaimResolution)
               }
             >
-              <SelectTrigger>
+              <SelectTrigger className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

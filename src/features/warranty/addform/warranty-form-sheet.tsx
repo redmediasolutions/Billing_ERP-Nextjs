@@ -429,7 +429,7 @@ export function WarrantyFormSheet({
                   applyStock(value === "none" ? null : Number(value))
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue placeholder="Optional" />
                 </SelectTrigger>
                 <SelectContent>
@@ -450,7 +450,7 @@ export function WarrantyFormSheet({
                   applyInvoice(value === "none" ? null : Number(value))
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue placeholder="Optional" />
                 </SelectTrigger>
                 <SelectContent>
@@ -538,7 +538,7 @@ export function WarrantyFormSheet({
                   )
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue placeholder="Master product" />
                 </SelectTrigger>
                 <SelectContent>
@@ -559,7 +559,7 @@ export function WarrantyFormSheet({
                   setValue("item_ref", value === "none" ? null : Number(value))
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue placeholder="Optional item" />
                 </SelectTrigger>
                 <SelectContent>
@@ -583,7 +583,7 @@ export function WarrantyFormSheet({
                   )
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue placeholder="Optional" />
                 </SelectTrigger>
                 <SelectContent>
@@ -604,7 +604,7 @@ export function WarrantyFormSheet({
                   applyPolicy(value === "none" ? null : Number(value))
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue placeholder="Coverage policy" />
                 </SelectTrigger>
                 <SelectContent>
@@ -628,7 +628,7 @@ export function WarrantyFormSheet({
                   setValue("coverage_type", value as CoverageType)
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -673,7 +673,7 @@ export function WarrantyFormSheet({
                   setValue("source", value as WarrantySource)
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -693,7 +693,7 @@ export function WarrantyFormSheet({
                   setValue("status", value as WarrantyStatus)
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
