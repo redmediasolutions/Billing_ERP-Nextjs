@@ -1,6 +1,7 @@
 import { ReactNode, Suspense } from "react";
 import { TopNavigation } from "./top-navigation";
 import { PosOnlyGuard } from "./pos-only-guard";
+import { WorkspaceGuard } from "./workspace-guard";
 import { MobileBottomNav } from "./mobile-bottom-nav";
 import { MobileNavPrefsProvider } from "./mobile-nav-prefs";
 import { SubscriptionBanner } from "@/features/subscription/components/subscription-banner";
@@ -24,7 +25,7 @@ export default function DashboardLayout({
         <SubscriptionLockScreen />
 
         <main className="dashboard-main w-full min-w-0 overflow-x-clip px-4 py-5 text-left sm:px-6 sm:py-8 lg:px-8 xl:px-10">
-          {children}
+          <WorkspaceGuard>{children}</WorkspaceGuard>
         </main>
         <MobileBottomNav />
       </div>

@@ -1,4 +1,6 @@
 import type { LucideIcon } from "lucide-react";
+
+import type { Workspace } from "@/lib/workspace";
 import {
   BadgeCheck,
   BellRing,
@@ -95,14 +97,15 @@ export const DEFAULT_FAVORITE_HREFS = [
 
 export const FAVORITE_SLOT_COUNT = 4;
 
-export function navModulesFor(
-  isPlatformAdmin: boolean,
-  isClinic = false
-): NavModule[] {
-  const modules = isClinic
-    ? [...BASE_NAV_MODULES, ...CLINIC_NAV_MODULES]
-    : BASE_NAV_MODULES;
-  return isPlatformAdmin ? [...modules, PLATFORM_NAV_MODULE] : modules;
+/**
+ * Modules shown in the menu and bottom bar for a workspace
+ * (src/lib/workspace.ts): clinic tenants see only Clinic, other tenants
+ * only accounting, the platform admin everything.
+ */
+export function navModulesFor(workspace: Workspace): NavModule[] {
+  if (workspace === "clinic") return CLINIC_NAV_MODULES;
+  if (workspace === "accounting") return BASE_NAV_MODULES;
+  return [...BASE_NAV_MODULES, ...CLINIC_NAV_MODULES, PLATFORM_NAV_MODULE];
 }
 
 export function capFavorites(

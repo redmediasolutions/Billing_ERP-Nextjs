@@ -24,6 +24,7 @@ import { buildSearchUrl, isNavLinkActive } from "@/lib/erp-search";
 import { BusinessLogo } from "@/features/tenant/components/business-logo";
 import { useTenant } from "@/features/tenant/hooks/use-tenant";
 import { isPosOnlyTenant } from "@/lib/pos-only-tenants";
+import { useWorkspace } from "@/hooks/use-workspace";
 
 export function TopNavigation() {
   const pathname = usePathname();
@@ -37,7 +38,8 @@ export function TopNavigation() {
 
   const currentModule = getCurrentModule(pathname);
   const topMenu = moduleMenus[currentModule] ?? [];
-  const isDashboardHome = pathname === "/dashboard";
+  const { homeHref } = useWorkspace();
+  const isDashboardHome = pathname === homeHref;
   const { data: tenant } = useTenant();
   const { modules, favorites, toggleFavorite } = useMobileNavPrefs();
   const businessName = tenant?.business_name || "Billing ERP";

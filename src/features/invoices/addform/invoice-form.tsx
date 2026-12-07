@@ -232,8 +232,11 @@ export function InvoiceForm({ invoiceId }: InvoiceFormProps) {
   const isPending = createInvoice.isPending || updateInvoice.isPending;
 
   function addItem(item: CatalogItem) {
-    const existing = lineItems.find((line) => line.item_id === item.id);
-    const nextQty = existing ? existing.quantity + 1 : 1;
+    // Each click adds its own line, even for an item already on the
+    // invoice. Stock is still checked against the total of all lines.
+    const qtyOnInvoice = lineItems
+      .filter((line) => line.item_id === item.id)
+      .reduce((sum, line) => sum + Number(line.quantity || 0), 0);
 
     if (item.track_inventory) {
       const check = checkStockAvailability(
@@ -242,7 +245,7 @@ export function InvoiceForm({ invoiceId }: InvoiceFormProps) {
           track_inventory: true,
           total_stock: Number(item.total_stock ?? 0),
         },
-        nextQty
+        qtyOnInvoice + 1
       );
 
       if (!check.ok) {
@@ -252,22 +255,7 @@ export function InvoiceForm({ invoiceId }: InvoiceFormProps) {
     }
 
     setFormError("");
-
-    setLineItems((current) => {
-      const existingLine = current.find((line) => line.item_id === item.id);
-
-      if (existingLine) {
-        return current.map((line) =>
-          line.item_id === item.id
-            ? calculateLine(line, {
-                quantity: line.quantity + 1,
-              })
-            : line
-        );
-      }
-
-      return [...current, newLineItem(item)];
-    });
+    setLineItems((current) => [...current, newLineItem(item)]);
   }
 
   function updateLine(

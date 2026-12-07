@@ -5,6 +5,8 @@ import { HeartPulse } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 
+import { usePlatformAdmin } from "@/hooks/use-platform-admin";
+
 import { useIsClinicTenant } from "../hooks/use-dr-clinic";
 import { DrLoading } from "./dr-ui";
 
@@ -14,9 +16,11 @@ import { DrLoading } from "./dr-ui";
  */
 export function DrGuard({ children }: { children: ReactNode }) {
   const { isClinic, isLoading } = useIsClinicTenant();
+  const { ready, isPlatformAdmin } = usePlatformAdmin();
 
-  if (isLoading) return <DrLoading />;
-  if (isClinic) return <>{children}</>;
+  if (isLoading || !ready) return <DrLoading />;
+  // Clinic tenants, and the platform admin (sees every module)
+  if (isClinic || isPlatformAdmin) return <>{children}</>;
 
   return (
     <Card className="mx-auto max-w-xl">

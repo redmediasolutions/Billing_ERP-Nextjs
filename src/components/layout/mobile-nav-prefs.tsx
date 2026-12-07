@@ -14,8 +14,7 @@ import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 
 import { db } from "@/firebase/config";
 import { useAuth } from "@/hooks/use-auth";
-import { usePlatformAdmin } from "@/hooks/use-platform-admin";
-import { useIsClinicTenant } from "@/features/dr-clinic/hooks/use-dr-clinic";
+import { useWorkspace } from "@/hooks/use-workspace";
 
 import { haptic } from "./haptics";
 import {
@@ -64,12 +63,8 @@ function writeLocal(uid: string, mobileNav: string[]) {
 
 export function MobileNavPrefsProvider({ children }: { children: ReactNode }) {
   const { user } = useAuth();
-  const { isPlatformAdmin } = usePlatformAdmin();
-  const { isClinic } = useIsClinicTenant();
-  const modules = useMemo(
-    () => navModulesFor(isPlatformAdmin, isClinic),
-    [isPlatformAdmin, isClinic]
-  );
+  const { workspace } = useWorkspace();
+  const modules = useMemo(() => navModulesFor(workspace), [workspace]);
   const allowed = useMemo(() => modules.map((item) => item.href), [modules]);
   const allowedKey = allowed.join("|");
 
