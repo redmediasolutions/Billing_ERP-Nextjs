@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Billing ERP",
-  description: "Billing ERP",
+  title: "Sign in",
+  description: "Sign in to RemyCore",
 };
 
 export default function AuthLayout({

@@ -42,7 +42,7 @@ export function TopNavigation() {
   const isDashboardHome = pathname === homeHref;
   const { data: tenant } = useTenant();
   const { modules, favorites, toggleFavorite } = useMobileNavPrefs();
-  const businessName = tenant?.business_name || "Billing ERP";
+  const businessName = tenant?.business_name || "RemyCore";
   const posOnly = isPosOnlyTenant(tenant?.id);
 
   const activeModule = useMemo(() => {

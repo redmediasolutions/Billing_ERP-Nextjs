@@ -16,10 +16,12 @@ const geist = Geist({
 
 export const metadata: Metadata = {
   title: {
-    default: "Billing ERP",
-    template: "%s | Billing ERP",
+    default: "RemyCore",
+    template: "%s | RemyCore",
   },
-  description: "Enterprise Billing ERP",
+  description:
+    "RemyCore: GST billing, POS, inventory and clinic management for Indian businesses.",
+  applicationName: "RemyCore",
 };
 
 export default async function RootLayout({

@@ -1,5 +1,5 @@
 export const company = {
-  name: "Billing ERP",
+  name: "RemyCore",
   addressLines: [
     "Your Business Address",
     "City, State, PIN Code",

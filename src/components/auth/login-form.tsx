@@ -91,7 +91,7 @@ export function LoginForm() {
         getFriendlyError(
           code,
           isNetworkFailure
-            ? "Firebase signed you in, but the ERP API at api.bill-erp.rd-crm.in is down (502). Start or restart the Express/pm2 process behind nginx."
+            ? "Firebase signed you in, but the RemyCore API at api.bill-erp.rd-crm.in is down (502). Start or restart the Express/pm2 process behind nginx."
             : message || "Unable to sign in. Please try again."
         )
       );
@@ -104,6 +104,17 @@ export function LoginForm() {
     <div className="flex min-h-[80vh] items-center justify-center p-4">
       <Card className="w-full max-w-md border-border bg-card shadow-lg">
         <CardHeader className="space-y-1 text-center">
+          <div className="mb-3 flex items-center justify-center gap-2">
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary font-serif text-lg font-semibold text-primary-foreground"
+            >
+              R
+            </span>
+            <span className="text-lg font-semibold tracking-tight text-foreground">
+              RemyCore
+            </span>
+          </div>
           <CardTitle className="text-2xl font-bold tracking-tight text-foreground">
             Welcome Back
           </CardTitle>

@@ -11,7 +11,7 @@ export function DocumentBrand({
   compact?: boolean;
 }) {
   const { data: tenant } = useTenant();
-  const businessName = tenant?.business_name || "Billing ERP";
+  const businessName = tenant?.business_name || "RemyCore";
 
   if (compact) {
     return (

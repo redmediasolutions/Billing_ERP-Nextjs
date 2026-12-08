@@ -353,9 +353,9 @@ function Header({ businessName }: { businessName?: string }) {
         Software licence
       </h1>
       <p className="max-w-2xl text-sm text-muted-foreground">
-        {businessName || "Your company"} uses Billing ERP under a licence from{" "}
-        {platformBilling.providerName}. Renewal reminders and lock are based on
-        the expiry date we set for you.
+        {businessName || "Your company"} uses {platformBilling.providerName}{" "}
+        under a licence. Renewal reminders and lock are based on the expiry
+        date we set for you.
       </p>
     </div>
   );

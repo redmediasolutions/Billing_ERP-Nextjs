@@ -1,7 +1,7 @@
 export const phoneDisplay = "+91 95915 91783";
 export const phoneWa = "919591591783";
 export const waHref = `https://wa.me/${phoneWa}?text=${encodeURIComponent(
-  "Hello, I want to know more about Billing ERP."
+  "Hello, I want to know more about RemyCore."
 )}`;
 
 export type ModuleSection = {

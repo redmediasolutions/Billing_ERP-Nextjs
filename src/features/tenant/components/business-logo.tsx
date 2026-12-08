@@ -16,7 +16,7 @@ export function BusinessLogo({
   tenant?: Tenant;
   size?: "sm" | "md" | "lg";
 }) {
-  const name = tenant?.business_name || "Billing ERP";
+  const name = tenant?.business_name || "RemyCore";
 
   const initials = name
     .split(" ")
