@@ -13,7 +13,7 @@ export type Module = {
   slug: string;
   index: string;
   title: string;
-  group: "Home" | "Sales" | "Catalog" | "Operations" | "People";
+  group: "Home" | "Sales" | "Catalog" | "Operations" | "People" | "Clinic";
   kicker: string;
   summary: string;
   lead: string;
@@ -603,6 +603,380 @@ export const modules: Module[] = [
       },
     ],
   },
+  {
+    slug: "clinic",
+    index: "18",
+    title: "Clinic dashboard",
+    group: "Clinic",
+    kicker: "The clinic's morning",
+    summary: "Today's queue, collections, expenses and patient count on one screen.",
+    lead: "The clinic dashboard is where the front desk and the doctor start the day. It shows the appointments still waiting, what was collected today and this month, what was spent, and how many patients came in. Anything that needs a nudge — unpaid bills, low stock, supplier dues, enquiry follow-ups — is listed beside it.",
+    screens: ["Overview", "Today's appointments", "Needs attention"],
+    points: [
+      "Today's appointments with their status",
+      "Collections for today, the week and the month",
+      "Expenses and the net for the month",
+      "Unpaid bills, low stock, supplier dues and due follow-ups in one list",
+    ],
+    sections: [
+      {
+        heading: "Built around the queue",
+        body: "A clinic day is a list of names and times. The dashboard leads with that list, in order, with each visit's status, so the desk knows who is next and who has not turned up.",
+      },
+      {
+        heading: "Money in and money out",
+        body: "Collections and expenses sit side by side. The net for the month is worked out from the bills and the expense entries the clinic already makes, not typed in separately.",
+      },
+      {
+        heading: "What needs attention",
+        body: "Partly paid bills, medicines running out, purchases due to suppliers and enquiries waiting for a call are gathered into one short list, each a tap away from the screen that fixes it.",
+      },
+      {
+        heading: "Same numbers on the phone",
+        body: "The doctor's mobile app and the web screen read the same records. A bill taken at the desk shows up on the doctor's phone straight away.",
+      },
+    ],
+  },
+  {
+    slug: "patients",
+    index: "19",
+    title: "Patients",
+    group: "Clinic",
+    kicker: "Every person, once",
+    summary: "One record per patient, with contact details, age and their last visit.",
+    lead: "Patients is the clinic's register. Each person is entered once with their phone, email, gender, date of birth and address, and every appointment, consultation and bill hangs off that record. The list shows who visited recently and lets the desk book, consult or bill from the same row.",
+    screens: ["Patient list", "Register patient", "Archived patients"],
+    points: [
+      "Name, phone, email, gender, date of birth and address",
+      "Age worked out from the date of birth",
+      "Warning when the phone number is already registered",
+      "Book, start a consultation or bill straight from the list",
+    ],
+    sections: [
+      {
+        heading: "Registered once",
+        body: "A patient is created the first time they call or walk in. When the same number is typed again, the form points out the existing record so the register does not fill with duplicates.",
+      },
+      {
+        heading: "The last visit at a glance",
+        body: "The list shows when each patient was last seen. Recalls, reviews and long gaps are visible without opening a report.",
+      },
+      {
+        heading: "Actions where the name is",
+        body: "From a patient's row the desk can book an appointment, start a consultation or create a bill. There is no hunting for the same person again on another screen.",
+      },
+      {
+        heading: "Archive, not delete",
+        body: "Patients who no longer visit are archived. Their bills and consultation notes stay intact for the clinic's records.",
+      },
+    ],
+  },
+  {
+    slug: "appointments",
+    index: "20",
+    title: "Appointments",
+    group: "Clinic",
+    kicker: "The day, in slots",
+    summary: "Bookings with WhatsApp confirmations and reminders before the visit.",
+    lead: "Appointments holds the clinic's diary. The desk books a patient for a date, time and doctor with a reason for the visit. Confirming a booking sends the patient a WhatsApp confirmation, and reminders go out the day before, on the morning of the visit and fifteen minutes ahead. Each visit then moves through confirmed, completed, cancelled or no-show.",
+    screens: ["Today", "Upcoming", "All appointments", "Archived"],
+    points: [
+      "Book by date, time, doctor and reason",
+      "WhatsApp confirmation when the booking is confirmed",
+      "Reminders the day before, that morning and 15 minutes ahead",
+      "Start the consultation from the appointment",
+    ],
+    sections: [
+      {
+        heading: "Fewer empty chairs",
+        body: "Most missed appointments are forgotten ones. Automatic WhatsApp reminders reach the patient on the phone they already use, at the moments that matter, without anyone at the desk sending them by hand.",
+      },
+      {
+        heading: "Status tells the story",
+        body: "Scheduled, confirmed, completed, cancelled and no-show are tracked per visit. Over time the clinic can see who keeps appointments and who needs a call.",
+      },
+      {
+        heading: "From slot to consultation",
+        body: "When the patient arrives, the consultation is started from their appointment, so the visit, the notes and the bill stay linked.",
+      },
+      {
+        heading: "Follow-ups book themselves",
+        body: "A follow-up set during a consultation becomes an appointment in the diary, reminders included.",
+      },
+    ],
+  },
+  {
+    slug: "consultations",
+    index: "21",
+    title: "Consultations",
+    group: "Clinic",
+    kicker: "The doctor's notes",
+    summary: "Complaint, diagnosis, vitals, procedures, prescription and photos per visit.",
+    lead: "Consultations is where the doctor writes up the visit. The chief complaint, symptoms, diagnosis and notes sit beside the patient's vitals, the procedures done and the medicines prescribed. Before-and-after photos and reports are attached to the visit. When the visit is complete, the bill is generated from it in one step.",
+    screens: ["Consultation list", "Consultation workspace", "Follow-ups"],
+    points: [
+      "Complaint, symptoms, diagnosis, notes and consultation fee",
+      "Vitals with BMI worked out from height and weight",
+      "Procedures from the clinic's service list, prescriptions from its medicines",
+      "Photos and reports attached to the visit",
+    ],
+    sections: [
+      {
+        heading: "One screen per visit",
+        body: "Notes, vitals, procedures and the prescription are written in one workspace. Nothing has to be copied from a paper slip into a second system later.",
+      },
+      {
+        heading: "Procedures priced from the service list",
+        body: "A procedure is picked from the clinic's own services with its price filled in. The doctor can adjust the quantity or the price for that patient.",
+      },
+      {
+        heading: "Generate the bill",
+        body: "Completing the consultation turns the consultation fee and the procedures into a bill. The front desk collects payment against it without retyping a line.",
+      },
+      {
+        heading: "Photos stay with the case",
+        body: "Skin, hair and treatment photos, lab reports and scans are attached to the consultation, so the next visit opens with the full history.",
+      },
+    ],
+  },
+  {
+    slug: "clinic-billing",
+    index: "22",
+    title: "Clinic billing",
+    group: "Clinic",
+    kicker: "Collect and send",
+    summary: "Bills for consultations, procedures and medicines, sent on WhatsApp.",
+    lead: "Clinic billing turns a visit into an invoice. Services and medicines are added to the bill, medicine stock is taken from the batch picked, and a discount can be given. Payment can be split across cash, UPI and card, with the card charge worked out automatically. The invoice can be printed or sent to the patient on WhatsApp as a PDF.",
+    screens: ["Bills", "New bill", "Bill detail", "Collect payment"],
+    points: [
+      "Services and medicines on one bill, stock taken from the batch",
+      "Split payments across cash, UPI and card",
+      "Card charge added automatically",
+      "Invoice PDF sent to the patient on WhatsApp",
+    ],
+    sections: [
+      {
+        heading: "Stock that matches the shelf",
+        body: "Medicines are billed from a specific batch, so the stock count and the expiry dates stay true. Editing a bill gives the stock back and takes it again.",
+      },
+      {
+        heading: "Pay the way patients pay",
+        body: "Part cash, part UPI, the rest by card — a bill can take several payments, and its status moves from unpaid to partial to paid as they come in.",
+      },
+      {
+        heading: "Invoices on WhatsApp",
+        body: "The patient receives their invoice as a PDF on WhatsApp. No printer queue, no lost paper.",
+      },
+      {
+        heading: "Numbering handled",
+        body: "Invoice numbers run in sequence for the clinic. The next number is shown before the bill is saved.",
+      },
+    ],
+  },
+  {
+    slug: "medicines",
+    index: "23",
+    title: "Medicines",
+    group: "Clinic",
+    kicker: "Batch and expiry",
+    summary: "Medicine stock by batch, with purchase price, selling price and expiry.",
+    lead: "Medicines keeps the clinic's dispensary in order. Each medicine is held in batches with its own batch number, quantity, purchase and selling price and expiry date. The list flags medicines that are running low or expiring within ninety days, and stock can be added or written off batch by batch.",
+    screens: ["Medicine list", "Batches", "Add medicine", "Adjust stock"],
+    points: [
+      "Stock held per batch with its own expiry",
+      "Purchase and selling price per batch",
+      "Low-stock and expiring-soon filters",
+      "Add stock or write off damaged and expired units",
+    ],
+    sections: [
+      {
+        heading: "Expiry is a batch, not a guess",
+        body: "Two boxes of the same serum can expire months apart. Keeping each batch separately means the nearest expiry is always visible and billed first.",
+      },
+      {
+        heading: "Margins you can see",
+        body: "Purchase and selling prices are stored per batch, so the value of the shelf and the margin on a sale come from real numbers.",
+      },
+      {
+        heading: "Shortages before they happen",
+        body: "Medicines with little stock left, or none, are one filter away. Reordering starts from a list, not from an empty shelf.",
+      },
+      {
+        heading: "Write-offs recorded",
+        body: "Damaged or expired units are removed with a stock adjustment, so the count matches the cupboard.",
+      },
+    ],
+  },
+  {
+    slug: "clinic-services",
+    index: "24",
+    title: "Clinic services",
+    group: "Clinic",
+    kicker: "The price list",
+    summary: "Consultations, procedures and treatments with their prices.",
+    lead: "Clinic services is the clinic's price list: the consultation itself and every procedure and treatment it offers. These services are picked when a bill is made or a procedure is recorded during a consultation, so prices stay consistent across the desk and the doctor.",
+    screens: ["Service list", "Add service"],
+    points: [
+      "Consultation, procedures and treatments in one list",
+      "Price and description per service",
+      "Used by bills and consultation procedures",
+      "Change a price once for every new bill",
+    ],
+    sections: [
+      {
+        heading: "One price list",
+        body: "Whether a peel is billed at the desk or recorded by the doctor, it comes from the same list at the same price.",
+      },
+      {
+        heading: "The consultation fee",
+        body: "The consultation is a service like any other, so generating a bill from a visit picks it up automatically.",
+      },
+      {
+        heading: "Changes going forward",
+        body: "Updating a price applies to new bills. Bills already issued keep the price they were made with.",
+      },
+      {
+        heading: "Short and readable",
+        body: "A clear name and a line of description are enough for the desk to pick the right service quickly.",
+      },
+    ],
+  },
+  {
+    slug: "clinic-enquiries",
+    index: "25",
+    title: "Clinic enquiries",
+    group: "Clinic",
+    kicker: "Leads to bookings",
+    summary: "Treatment enquiries from Instagram, WhatsApp, Google and walk-ins, followed up until they book.",
+    lead: "Clinic enquiries captures every person who asks about a treatment — from Instagram, Facebook, Google, WhatsApp, a referral or a walk-in. Each enquiry has a priority, an estimated value and a next follow-up date. Calls are logged as follow-ups, and when the person is ready, the enquiry is converted into an appointment in one step.",
+    screens: ["Open enquiries", "Follow-ups due", "Enquiry detail", "Convert to appointment"],
+    points: [
+      "Source, priority and estimated value per enquiry",
+      "Next follow-up date with a due list",
+      "Every call logged as a follow-up",
+      "Convert straight into an appointment",
+    ],
+    sections: [
+      {
+        heading: "Know where patients come from",
+        body: "Each enquiry records its source, so the clinic can see whether Instagram, Google or referrals actually bring people through the door.",
+      },
+      {
+        heading: "Nobody forgotten",
+        body: "Enquiries with a follow-up due today are listed first. The person who asked about laser treatment last week gets the call they were promised.",
+      },
+      {
+        heading: "The conversation, in order",
+        body: "Follow-ups are logged with notes and the next date, so whoever picks up the phone knows what was said before.",
+      },
+      {
+        heading: "One step to the diary",
+        body: "When the person agrees to come in, the enquiry becomes an appointment with the date, doctor and reason filled in.",
+      },
+    ],
+  },
+  {
+    slug: "purchases",
+    index: "26",
+    title: "Purchases",
+    group: "Clinic",
+    kicker: "What the clinic owes",
+    summary: "Supplier invoices with due dates, part payments and invoice photos.",
+    lead: "Purchases records what the clinic buys from its suppliers: the supplier's invoice number, date, amount and due date. Payments are recorded as they are made, so the balance and status are always current. The supplier's invoice can be photographed and attached, and overdue purchases stand out.",
+    screens: ["Purchase list", "Record purchase", "Purchase detail", "Payments"],
+    points: [
+      "Supplier invoice number, date, amount and due date",
+      "Part payments by cash, UPI, card, cheque or bank",
+      "Overdue purchases highlighted",
+      "Invoice photos and files attached",
+    ],
+    sections: [
+      {
+        heading: "Dues you can trust",
+        body: "The balance on a purchase comes from the payments recorded against it. The total due to suppliers is always the sum of real entries.",
+      },
+      {
+        heading: "Overdue first",
+        body: "Purchases past their due date are marked, so payments go out before a supplier has to ask.",
+      },
+      {
+        heading: "The paper is attached",
+        body: "A photo of the supplier's invoice is stored with the purchase. There is no folder of bills to search through at the end of the month.",
+      },
+      {
+        heading: "Linked to the supplier",
+        body: "Every purchase belongs to a supplier, so each supplier's total, paid and due amounts add up on their own page.",
+      },
+    ],
+  },
+  {
+    slug: "suppliers",
+    index: "27",
+    title: "Suppliers",
+    group: "Clinic",
+    kicker: "Who the clinic buys from",
+    summary: "Distributors and vendors with their GST details, purchases and outstanding dues.",
+    lead: "Suppliers lists the distributors and vendors the clinic buys from, with phone, email, GST number and address. Each supplier's page shows how much has been bought, how much paid and how much is still due, including anything overdue.",
+    screens: ["Supplier list", "Purchases and dues", "Add supplier"],
+    points: [
+      "Phone, email, GST number and address",
+      "Total purchased, paid and due per supplier",
+      "Overdue amount and count",
+      "Archive suppliers you no longer use",
+    ],
+    sections: [
+      {
+        heading: "One place per supplier",
+        body: "Contact details and GST number are kept with the supplier, ready when a purchase is entered.",
+      },
+      {
+        heading: "What is owed, by whom",
+        body: "The supplier list shows the outstanding amount for each, so the clinic knows where its payables sit.",
+      },
+      {
+        heading: "History on hand",
+        body: "Opening a supplier shows every purchase with its date, due date and status.",
+      },
+      {
+        heading: "Tidy list",
+        body: "Suppliers the clinic stops using are archived. Their purchase history is kept.",
+      },
+    ],
+  },
+  {
+    slug: "clinic-expenses",
+    index: "28",
+    title: "Clinic expenses",
+    group: "Clinic",
+    kicker: "Running costs",
+    summary: "Rent, salaries, marketing and other spending, by category.",
+    lead: "Clinic expenses records the clinic's running costs — rent, salaries, marketing, consumables — each with a category, date and amount. Expenses are numbered automatically, and the monthly total feeds the clinic dashboard so the net for the month is always up to date.",
+    screens: ["Expense list", "Add expense", "Categories"],
+    points: [
+      "Category, date, amount and notes per expense",
+      "Categories created as you go",
+      "Automatic expense numbers",
+      "Monthly total on the clinic dashboard",
+    ],
+    sections: [
+      {
+        heading: "Every rupee has a reason",
+        body: "Each expense carries a category, so the clinic can see what rent, salaries and marketing cost month to month.",
+      },
+      {
+        heading: "Categories as needed",
+        body: "A new category is added from the expense form itself. The list grows with the clinic.",
+      },
+      {
+        heading: "Feeds the net",
+        body: "Expenses are subtracted from collections on the dashboard. The clinic sees its real month without a spreadsheet.",
+      },
+      {
+        heading: "Find it later",
+        body: "Expenses are searchable by title, number, category or note, and can be filtered by category.",
+      },
+    ],
+  },
 ];
 
 export const plans = [
@@ -669,4 +1043,4 @@ export function moduleBySlug(slug: string) {
   return modules.find((item) => item.slug === slug);
 }
 
-export const groups = ["Home", "Sales", "Catalog", "Operations", "People"] as const;
+export const groups = ["Home", "Sales", "Catalog", "Operations", "People", "Clinic"] as const;

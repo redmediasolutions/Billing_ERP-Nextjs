@@ -6,7 +6,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "@/firebase/config";
 import { apiRequest } from "@/lib/api";
 
-import { Mail, Lock, ShieldCheck, Eye, EyeOff, Loader2 } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff, Loader2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -195,11 +195,6 @@ export function LoginForm() {
             </Button>
           </form>
 
-          {/* Footer Security Badge */}
-          <div className="flex items-center justify-center gap-1.5 pt-2 text-xs text-muted-foreground">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Designed and Developed by Red Media Solutions</span>
-          </div>
         </CardContent>
       </Card>
     </div>
